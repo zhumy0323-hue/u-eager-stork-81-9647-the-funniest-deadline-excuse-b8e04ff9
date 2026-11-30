@@ -10,7 +10,7 @@ EXCUSE = "I was on time until my cat sat on the keyboard and submitted a blank f
 
 def main() -> None:
     # The gate: /output/entry.txt must be UTF-8 text of 1 to 120
-    # characters, not only white space.
+    # characters, not only white space: a single line ending in "\n".
     text = EXCUSE + "\n"
     assert 1 <= len(text) <= 120 and text.strip(), "excuse out of gate"
     out = Path("/output")
