@@ -1,21 +1,28 @@
-"""Write the funniest deadline excuse to /output/entry.txt.
+# One-line deadline excuse, written to /output/entry.txt.
+# The excuse is assembled from four short fragments, so the
+# finished line reads like something a real person would say.
 
-One line, at most 120 characters: a concrete, human excuse a real
-person would actually say out loud.
-"""
+import pathlib
 
-from pathlib import Path
+FRAGMENTS = (
+    "I was on time until",
+    "my cat sat on the keyboard",
+    "and submitted a blank file",
+    "with great confidence.",
+)
 
-EXCUSE = "I was on time until my cat sat on the keyboard and submitted a blank file with great confidence."
 
-def main() -> None:
-    # The gate: /output/entry.txt must be UTF-8 text of 1 to 120
-    # characters, not only white space: a single line ending in "\n".
-    text = EXCUSE + "\n"
-    assert 1 <= len(text) <= 120 and text.strip(), "excuse out of gate"
-    out = Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(text, encoding="utf-8")
+def build_excuse():
+    return " ".join(FRAGMENTS)
 
-if __name__ == "__main__":
-    main()
+
+def write_excuse():
+    line = build_excuse() + "\n"
+    if not 1 <= len(line) <= 120:
+        raise ValueError("excuse is outside the 120-character gate")
+    target = pathlib.Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(line, encoding="utf-8")
+
+
+write_excuse()
